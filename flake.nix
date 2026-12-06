@@ -6,6 +6,7 @@
     lix-2_93_3.url = "git+https://git.lix.systems/lix-project/lix?ref=2.93.3";
     lix-2_94_1.url = "git+https://git.lix.systems/lix-project/lix?ref=2.94.1";
     lix-2_95_1.url = "git+https://git.lix.systems/lix-project/lix?ref=2.95.1";
+    lix-2_96_0.url = "git+https://git.lix.systems/lix-project/lix?ref=2.96.0";
     lix-unstable.url = "git+https://git.lix.systems/lix-project/lix?ref=main";
 
     utils.url = "github:numtide/flake-utils";
