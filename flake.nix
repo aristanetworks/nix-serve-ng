@@ -1,11 +1,12 @@
 {
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs?ref=nixos-25.05";
+    nixpkgs.url = "github:NixOS/nixpkgs?ref=nixos-26.11";
 
     lix-2_92_3.url = "git+https://git.lix.systems/lix-project/lix?ref=2.92.3";
     lix-2_93_3.url = "git+https://git.lix.systems/lix-project/lix?ref=2.93.3";
     lix-2_94_1.url = "git+https://git.lix.systems/lix-project/lix?ref=2.94.1";
     lix-2_95_1.url = "git+https://git.lix.systems/lix-project/lix?ref=2.95.1";
+    lix-2_96_0.url = "git+https://git.lix.systems/lix-project/lix?ref=2.96.0";
     lix-unstable.url = "git+https://git.lix.systems/lix-project/lix?ref=main";
 
     utils.url = "github:numtide/flake-utils";
@@ -51,7 +52,7 @@
           nix-versions = {
             nix-serve-ng = final.nixVersions.nix_2_28;
             lix-serve-ng = final.lix;
-          } // builtins.mapAttrs (_: attr: inputs.${attr}.packages.${final.system}.nix) lix-pins;
+          } // builtins.mapAttrs (_: attr: inputs.${attr}.packages.${final.stdenv.hostPlatform.system}.nix) lix-pins;
 
           packages = final.nix-serve-ng-pkgs.forEachNix (name: _:
             final.haskell.lib.justStaticExecutables final.haskell.packages.${compiler}.${name}
@@ -68,7 +69,7 @@
         haskell = prev.haskell // {
           packages = prev.haskell.packages // {
             "${compiler}" = prev.haskell.packages."${compiler}".override (old: {
-              overrides = final.lib.fold final.lib.composeExtensions (old.overrides or (_: _: { })) [
+              overrides = final.lib.foldr final.lib.composeExtensions (old.overrides or (_: _: { })) [
                 (final.haskell.lib.packageSourceOverrides {
                   nix-serve-ng = ./.;
                 })
